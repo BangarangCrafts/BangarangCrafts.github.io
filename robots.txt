@@ -1,14 +1,15 @@
+# ============================================
+# robots.txt for bangarangcrafts.co.za
+# Last updated: December 2026
+# ============================================
+
+# Allow all well-behaved search engines to crawl everything
 User-agent: *
 Allow: /
 
-# Don't index internal or setup files
-Disallow: /products.js
-Disallow: /teaser.js
-Disallow: /product-page.js
-Disallow: /script.js
-Disallow: /style.css
+# Block downloadable binaries (Google doesn't need to index these)
 Disallow: /*.zip$
 Disallow: /*.exe$
 
-# Sitemap
+# Sitemap location
 Sitemap: https://bangarangcrafts.co.za/sitemap.xml
