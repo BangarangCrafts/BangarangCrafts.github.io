@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Don't index internal or setup files
+Disallow: /products.js
+Disallow: /teaser.js
+Disallow: /product-page.js
+Disallow: /script.js
+Disallow: /style.css
+Disallow: /*.zip$
+Disallow: /*.exe$
+
+# Sitemap
+Sitemap: https://bangarangcrafts.co.za/sitemap.xml
