@@ -1,22 +1,16 @@
-/* Reset and Base Styles */
+/* ============================================================
+   BANGARANG CRAFTS — MAIN STYLESHEET
+   Consolidated and cleaned up.
+   ============================================================ */
+
+
+/* ============================================================
+   1. RESET & BASE
+   ============================================================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-:root {
-    --primary-color: #2C5AA0;        /* Deep warm blue */
-    --secondary-color: #4A7BC1;      /* Medium warm blue */
-    --accent-color: #6B9CE8;         /* Light warm blue */
-    --warm-blue-light: #E8F0FE;      /* Very light warm blue for backgrounds */
-    --warm-blue-bright: #8BB3FF;     /* Bright warm blue for accents */
-    --text-dark: #2C3E50;            /* Dark blue-gray for text */
-    --text-light: #5D6D7E;           /* Medium blue-gray for text */
-    --background-light: #F8FAFF;     /* Very light blue background */
-    --white: #FFFFFF;
-    --shadow: 0 4px 6px rgba(44, 90, 160, 0.1);
-    --transition: all 0.3s ease;
 }
 
 html {
@@ -30,13 +24,84 @@ body {
     overflow-x: hidden;
 }
 
+:root {
+    --primary-color: #2C5AA0;
+    --secondary-color: #4A7BC1;
+    --accent-color: #6B9CE8;
+    --text-dark: #2C3E50;
+    --text-light: #5D6D7E;
+    --background-light: rgba(255, 255, 255, 0.60);
+    --white: rgba(255, 255, 255, 0.80);
+    --shadow: 0 4px 6px rgba(44, 90, 160, 0.1);
+    --transition: all 0.3s ease;
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    position: relative;
 }
 
-/* Navigation */
+
+/* ============================================================
+   2. BUTTONS
+   ============================================================ */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.btn-primary {
+    margin-top: 5px;
+    background: var(--accent-color);
+    color: var(--text-dark);
+}
+.btn-primary:hover {
+    background: #e6954c;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+}
+.btn-whatsapp:hover {
+    background: #128C7E;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+}
+
+
+/* ============================================================
+   3. NAVIGATION
+   ============================================================ */
 .navbar {
     position: fixed;
     top: 0;
@@ -77,11 +142,9 @@ body {
     transition: var(--transition);
     position: relative;
 }
-
 .nav-link:hover {
     color: var(--primary-color);
 }
-
 .nav-link::after {
     content: '';
     position: absolute;
@@ -92,7 +155,6 @@ body {
     background: var(--primary-color);
     transition: var(--transition);
 }
-
 .nav-link:hover::after {
     width: 100%;
 }
@@ -102,7 +164,6 @@ body {
     flex-direction: column;
     cursor: pointer;
 }
-
 .bar {
     width: 25px;
     height: 3px;
@@ -111,7 +172,20 @@ body {
     transition: var(--transition);
 }
 
-/* Hero Section with Video Background */
+/* Small logo in navbar — starts invisible, JS fades it in */
+.nav-small-logo {
+    height: 35px;
+    width: auto;
+    vertical-align: middle;
+    margin-left: 10px;
+    opacity: 0;
+    transition: opacity 0.05s linear;
+}
+
+
+/* ============================================================
+   4. HERO SECTION
+   ============================================================ */
 .hero {
     position: relative;
     padding: 180px 0 100px;
@@ -132,52 +206,20 @@ body {
     text-align: center;
 }
 
-/* Make sure text stands out against video */
-.hero-title,
-.hero-subtitle,
-.hero-description {
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* Adjust button styles for video background */
-.hero .btn-primary {
-    background: var(--accent-color);
-    color: var(--text-dark);
-}
-
-.hero .btn-secondary {
-    background: transparent;
-    color: var(--white);
-    border: 2px solid var(--white);
-}
-
-/* Mobile adjustments */
-@media (max-width: 768px) {
-    .hero {
-        padding: 100px 0 80px;
-        min-height: auto;
-    }
-    
-}
-
-.hero-content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
 .hero-title {
     font-size: 3.5rem;
     font-weight: 700;
     margin-bottom: 1rem;
     animation: fadeInUp 1s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .hero-subtitle {
-	text-align: center;
+    text-align: center;
     font-size: 1.5rem;
     margin-bottom: 1.5rem;
     animation: fadeInUp 1s ease 0.2s both;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .hero-description {
@@ -185,83 +227,17 @@ body {
     margin-bottom: 2rem;
     opacity: 0.9;
     animation: fadeInUp 1s ease 0.4s both;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Hero logo – smaller and better spaced */
-/* Hero logo – smaller and non-overlapping */
-/* Hero logo – smooth transition for shrinking + moving up */
 .hero-logo {
-    max-width: 200px;          /* original large size */
+    max-width: 200px;
     height: auto;
     margin: 0 auto 1.5rem;
     display: block;
-    transition: all 0.2s linear;  /* smooth transform */
+    transition: all 0.2s linear;
     transform-origin: center center;
     will-change: transform;
-}
-
-/* Mobile adjustments – make hero logo smaller */
-@media (max-width: 768px) {
-    .hero-logo {
-        max-width: 50px;    /* adjust this value to your preferred size */
-        margin-bottom: 0.8rem;
-    }
-}
-
-/* When scrolled, hero logo shrinks and moves up */
-.hero-logo.scroll-shrink {
-    transform: scale(0.4) translateY(-80px);  /* shrinks and moves upward */
-    opacity: 0.8;
-}
-
-/* Hide hero logo when scrolling */
-.hero-logo.scroll-hide {
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* Small logo inside navbar – starts invisible, fades in on scroll */
-/* Small logo inside navbar – hidden initially, will be faded in by JS */
-.nav-small-logo {
-    height: 35px;
-    width: auto;
-    vertical-align: middle;
-    margin-left: 10px;
-    opacity: 0;               /* start invisible */
-    transition: opacity 0.05s linear;  /* smooth but quick to follow scroll */
-}
-
-/* When scrolled, fade it in */
-.nav-logo.scrolled .nav-small-logo {
-    opacity: 1;
-}
-
-/* When scrolled, show the small logo */
-.nav-logo.scrolled .nav-small-logo {
-    display: inline-block;
-}
-
-/* Small logo inside navbar (hidden until scroll) */
-.nav-logo-img {
-    height: 40px;          /* small version */
-    width: auto;
-    display: none;         /* hidden initially */
-    vertical-align: middle;
-}
-
-/* On scroll, hide the text logo and show the image logo */
-.nav-logo.scrolled .nav-logo-text {
-    display: none;
-}
-.nav-logo.scrolled .nav-logo-img {
-    display: inline-block;
-}
-
-/* Fade out hero logo when scrolled */
-.hero-logo.scroll-hide {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .hero-buttons {
@@ -271,55 +247,15 @@ body {
     animation: fadeInUp 1s ease 0.6s both;
 }
 
-/* Buttons */
-.btn {
-    display: inline-block;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: 600;
-    text-align: center;
-    cursor: pointer;
-    transition: var(--transition);
-    font-size: 1rem;
-}
-
-.btn-primary {
-	margin-top: 5px;
+.hero .btn-primary {
     background: var(--accent-color);
     color: var(--text-dark);
 }
 
-.btn-primary:hover {
-    background: #e6954c;
-    transform: translateY(-2px);
-}
 
-.btn-secondary {
-    background: transparent;
-    color: var(--white);
-    border: 2px solid var(--white);
-}
-
-.btn-secondary:hover {
-    background: var(--white);
-    color: var(--primary-color);
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    background: transparent;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
-}
-
-.btn-outline:hover {
-    background: var(--primary-color);
-    color: var(--white);
-}
-
-/* Sections */
+/* ============================================================
+   5. GENERIC SECTIONS
+   ============================================================ */
 section {
     padding: 80px 0;
 }
@@ -344,93 +280,21 @@ section {
     margin-top: 3rem;
 }
 
-/* Products Section */
+
+/* ============================================================
+   6. PRODUCTS (grid, cards, filters, load-more)
+   ============================================================ */
 .products {
     background: var(--background-light);
+    position: relative;
 }
 
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    gap: 2rem;
     margin-top: 3rem;
-}
-
-/* Mobile-specific product grid */
-@media (max-width: 768px) {
-    .products-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
-        gap: 1rem;
-    }
-    
-    .product-card {
-        margin-bottom: 0; /* Remove extra margin since we have gap */
-    }
-    
-    .product-info {
-        padding: 1rem;
-    }
-    
-    .product-title {
-        font-size: 1rem;
-        line-height: 1.3;
-    }
-    
-    .product-description {
-        font-size: 0.8rem;
-        line-height: 1.4;
-        display: -webkit-box;
-        -webkit-line-clamp: 3; /* Limit to 3 lines */
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    
-    .product-price {
-        font-size: 1.1rem;
-    }
-    
-    .btn-outline {
-        padding: 8px 16px;
-        font-size: 0.9rem;
-    }
-}
-
-/* Extra small devices */
-@media (max-width: 480px) {
-    .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.8rem;
-    }
-    
-    .product-image {
-        height: 180px; /* Slightly smaller images on very small screens */
-    }
-    
-    .product-info {
-        padding: 0.8rem;
-    }
-    
-    .product-title {
-        font-size: 0.9rem;
-    }
-}
-
-/* Ensure filters work well on mobile */
-@media (max-width: 768px) {
-    .filter-container {
-        gap: 0.5rem;
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 10px;
-        margin-bottom: 1.5rem;
-    }
-    
-    .filter-btn {
-        padding: 8px 16px;
-        font-size: 0.9rem;
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
+    transition: opacity 0.3s ease;
 }
 
 .product-card {
@@ -438,12 +302,17 @@ section {
     border-radius: 10px;
     overflow: hidden;
     box-shadow: var(--shadow);
-    transition: var(--transition);
+    transition: all 0.3s ease;
+    cursor: pointer;
 }
-
 .product-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+.product-card.hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.8);
 }
 
 .product-image {
@@ -458,7 +327,6 @@ section {
     object-fit: cover;
     transition: var(--transition);
 }
-
 .product-card:hover .product-img {
     transform: scale(1.05);
 }
@@ -487,176 +355,64 @@ section {
     margin-bottom: 1rem;
 }
 
-/* Product Modal Styles */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(5px);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.modal.show {
+/* Filter bar — sticky under navbar */
+.filter-container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    opacity: 1;
-}
-
-.modal-content {
-    background: var(--white);
-    border-radius: 15px;
-    width: 90%;
-    max-width: 900px;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    transform: scale(0.8);
-    transition: transform 0.3s ease;
-}
-
-.modal.show .modal-content {
-    transform: scale(1);
-}
-
-.close-modal {
-    position: absolute;
-    right: 20px;
-    top: 15px;
-    font-size: 2rem;
-    color: var(--text-light);
-    cursor: pointer;
-    z-index: 2001;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: var(--transition);
-}
-
-.close-modal:hover {
-    background: var(--background-light);
-    color: var(--primary-color);
-}
-
-.modal-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-}
-
-.modal-image {
-    background: var(--background-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    border-radius: 15px 0 0 15px;
-}
-
-.modal-image img {
-    width: 100%;
-    max-width: 250px;
-    height: auto;
-    border-radius: 10px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-.modal-info {
-    padding: 3rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.modal-info h2 {
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-    font-size: 1.8rem;
-}
-
-.modal-info p {
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-}
-
-.modal-price {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 1.5rem;
-}
-
-.modal-features {
+    gap: 1rem;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 80px;
+    z-index: 100;
+    background: transparent;
+    padding: 1rem 0;
+    margin-top: -1rem;
+    transition: all 0.3s ease;
+}
+.filter-container.scrolled {
+    background: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
 }
 
-.modal-features h4 {
-    color: var(--text-dark);
-    margin-bottom: 1rem;
-}
-
-.modal-features ul {
-    list-style: none;
-    padding: 0;
-}
-
-.modal-features li {
-    padding: 0.5rem 0;
-    color: var(--text-light);
-    position: relative;
-    padding-left: 1.5rem;
-}
-
-.modal-features li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid var(--primary-color);
+    background: var(--white);
     color: var(--primary-color);
-    font-weight: bold;
-}
-
-/* Make product cards clickable */
-.product-card {
+    border-radius: 25px;
     cursor: pointer;
     transition: var(--transition);
+    font-weight: 500;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary-color);
+    color: var(--white);
+}
+.filter-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
 }
 
-.product-card:hover {
-    transform: translateY(-8px);
+/* Load more */
+.load-more-container {
+    text-align: center;
+    margin-top: 3rem;
+    width: 100%;
+}
+.load-more-btn {
+    display: inline-block;
+    min-width: 200px;
+    margin: 0 auto;
 }
 
-/* Responsive modal */
-@media (max-width: 768px) {
-    .modal-body {
-        grid-template-columns: 1fr;
-    }
-    
-    .modal-image {
-        border-radius: 15px 15px 0 0;
-        padding: 1.5rem;
-    }
-    
-    .modal-info {
-        padding: 2rem;
-    }
-    
-    .modal-content {
-        width: 95%;
-        margin: 20px;
-    }
-}
 
-/* Services Section */
+/* ============================================================
+   7. SERVICES
+   ============================================================ */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -672,8 +428,10 @@ section {
     text-align: center;
     transition: var(--transition);
     border-top: 4px solid var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
 }
-
 .service-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
@@ -699,15 +457,15 @@ section {
 .service-features {
     list-style: none;
     text-align: left;
+    flex-grow: 1;
+    margin-bottom: 1.25rem;
 }
-
 .service-features li {
     padding: 0.5rem 0;
     color: var(--text-light);
     position: relative;
     padding-left: 1.5rem;
 }
-
 .service-features li::before {
     content: '✓';
     position: absolute;
@@ -716,7 +474,85 @@ section {
     font-weight: bold;
 }
 
-/* About Section */
+.service-read-more {
+    align-self: center;
+    padding: 10px 28px;
+    font-size: 0.95rem;
+    margin-top: auto;
+    transition: var(--transition);
+    pointer-events: auto;
+}
+.service-card:hover .service-read-more {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+
+/* ============================================================
+   8. PROJECTS
+   ============================================================ */
+.projects-section {
+    background: var(--white);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.project-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.project-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+.project-card:hover .project-img {
+    transform: scale(1.05);
+}
+
+.project-info {
+    padding: 1.5rem;
+}
+
+.project-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.project-description {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+
+/* ============================================================
+   9. ABOUT
+   ============================================================ */
 .about-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -763,7 +599,10 @@ section {
     display: block;
 }
 
-/* Contact Section */
+
+/* ============================================================
+   10. CONTACT
+   ============================================================ */
 .contact {
     background: var(--background-light);
 }
@@ -812,7 +651,6 @@ section {
     font-size: 1rem;
     transition: var(--transition);
 }
-
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
@@ -820,7 +658,10 @@ section {
     box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.1);
 }
 
-/* Footer */
+
+/* ============================================================
+   11. FOOTER
+   ============================================================ */
 .footer {
     background: var(--text-dark);
     color: var(--white);
@@ -843,7 +684,6 @@ section {
 .footer-section ul {
     list-style: none;
 }
-
 .footer-section ul li {
     margin-bottom: 0.5rem;
 }
@@ -854,7 +694,6 @@ section {
     transition: var(--transition);
     opacity: 0.8;
 }
-
 .footer-section a:hover {
     opacity: 1;
     color: var(--accent-color);
@@ -873,96 +712,161 @@ section {
     opacity: 0.7;
 }
 
-/* Animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+
+/* ============================================================
+   12. MODALS (shared — service + project)
+   ============================================================ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    .hamburger {
-        display: flex;
-    }
-
-    .nav-menu {
-        position: fixed;
-        left: -100%;
-        top: 70px;
-        flex-direction: column;
-        background: var(--white);
-        width: 100%;
-        text-align: center;
-        transition: var(--transition);
-        box-shadow: var(--shadow);
-        padding: 2rem 0;
-    }
-
-    .nav-menu.active {
-        left: 0;
-    }
-
-    .hero-title {
-        font-size: 2.5rem;
-    }
-
-    .hero-subtitle {
-        font-size: 1.2rem;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .about-content,
-    .contact-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .about-text {
-        padding-right: 0;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .section-title {
-        font-size: 2rem;
-    }
+.modal-content {
+    background: var(--white);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+    margin: 20px auto;
+}
+.modal.show .modal-content {
+    transform: scale(1);
 }
 
-@media (max-width: 480px) {
-    .hero-title {
-        font-size: 2rem;
-    }
-
-    .container {
-        padding: 0 15px;
-    }
-
-    .service-card,
-    .contact-form {
-        padding: 1.5rem;
-    }
+.modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
+    padding-top: 0;
 }
 
-/* Carousel Styles */
+.modal-image {
+    background: var(--background-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    border-radius: 15px 0 0 15px;
+    position: relative;
+    min-height: 350px;
+    height: auto;
+}
+
+.modal-image img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.modal-info {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+.modal-info h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+.modal-info p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.modal-features {
+    margin-bottom: 2rem;
+}
+.modal-features h4 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+.modal-features ul {
+    list-style: none;
+    padding: 0;
+}
+.modal-features li {
+    padding: 0.5rem 0;
+    color: var(--text-light);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.modal-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Close button — sticky at top-right of modal */
+.close-modal {
+    position: sticky;
+    top: 15px;
+    right: 15px;
+    font-size: 2rem;
+    color: var(--text-light);
+    cursor: pointer;
+    z-index: 2001;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition);
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-left: auto;
+    margin-bottom: -40px;
+    float: right;
+}
+.close-modal:hover {
+    background: var(--background-light);
+    color: var(--primary-color);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ============================================================
+   13. CAROUSELS (shared — project modal + product hero)
+   ============================================================ */
 .carousel-container {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
     border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .carousel {
@@ -985,9 +889,8 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
+    padding: 0.5rem;
 }
-
 .carousel-item.active {
     opacity: 1;
 }
@@ -997,6 +900,7 @@ section {
     height: 100%;
     object-fit: contain;
     border-radius: 8px;
+    max-height: 300px;
 }
 
 .carousel-btn {
@@ -1016,19 +920,13 @@ section {
     transition: all 0.3s ease;
     z-index: 10;
 }
-
 .carousel-btn:hover {
     background: var(--white);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.carousel-prev {
-    left: 15px;
-}
-
-.carousel-next {
-    right: 15px;
-}
+.carousel-prev { left: 15px; }
+.carousel-next { right: 15px; }
 
 .carousel-dots {
     position: absolute;
@@ -1049,1017 +947,23 @@ section {
     cursor: pointer;
     transition: all 0.3s ease;
 }
-
 .carousel-dot.active {
     background: var(--white);
     transform: scale(1.2);
 }
-
 .carousel-dot:hover {
     background: var(--white);
 }
 
-/* Update modal image section for carousel */
-.modal-image {
-    background: var(--background-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-top: 15px;
-    border-radius: 15px 0 0 15px;
-    position: relative;
-    min-height: 400px;
-}
 
-/* Responsive carousel */
-@media (max-width: 768px) {
-    .modal-image {
-        border-radius: 15px 15px 0 0;
-        min-height: 500px;
-    }
-    
-    .carousel-btn {
-        width: 35px;
-        height: 35px;
-        font-size: 1rem;
-    }
-    
-    .carousel-prev {
-        left: 10px;
-    }
-    
-    .carousel-next {
-        right: 10px;
-    }
-}
-
-/* Product Filters */
-.filter-container {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-}
-
-.filter-btn {
-    padding: 10px 20px;
-    border: 2px solid var(--primary-color);
-    background: var(--white);
-    color: var(--primary-color);
-    border-radius: 25px;
-    cursor: pointer;
-    transition: var(--transition);
-    font-weight: 500;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: var(--primary-color);
-    color: var(--white);
-}
-
-.product-card {
-    transition: var(--transition);
-}
-
-.product-card.hidden {
-    display: none;
-}
-
-/* Services Section Updates for Mobile */
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
-}
-
-/* Mobile-specific services grid - 2 columns */
-@media (max-width: 768px) {
-    .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-    }
-    
-    .service-card {
-        padding: 1.5rem;
-        margin-bottom: 0;
-    }
-    
-    .service-title {
-        font-size: 1.1rem;
-        line-height: 1.3;
-        margin-bottom: 0.8rem;
-    }
-    
-    .service-description {
-        font-size: 0.85rem;
-        line-height: 1.4;
-        margin-bottom: 1rem;
-    }
-    
-    .service-features {
-        font-size: 0.8rem;
-    }
-    
-    .service-features li {
-        padding: 0.3rem 0;
-        padding-left: 1.2rem;
-        line-height: 1.3;
-    }
-    
-    .service-icon img {
-        max-width: 50px; /* Smaller icons on mobile */
-        height: auto;
-    }
-}
-
-/* Extra small devices */
-@media (max-width: 480px) {
-    .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.8rem;
-    }
-    
-    .service-card {
-        padding: 1rem;
-    }
-    
-    .service-title {
-        font-size: 1rem;
-    }
-    
-    .service-description {
-        font-size: 0.8rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 4; /* Limit description to 4 lines */
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    
-    .service-features {
-        display: none; /* Hide features on very small screens to save space */
-    }
-    
-    .service-icon img {
-        max-width: 40px;
-    }
-}
-
-/* Medium screens - keep single column for tablets */
-@media (min-width: 769px) and (max-width: 1024px) {
-    .services-grid {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    }
-}
-
-/* Sticky Filter Container */
-.filter-container {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-    position: sticky;
-    top: 80px; /* Position below navbar */
-    z-index: 100;
-    background: var(--background-light);
-    padding: 1rem 0;
-    margin-top: -1rem; /* Compensate for extra padding */
-    transition: all 0.3s ease;
-}
-
-/* Add some shadow when scrolled */
-.filter-container.scrolled {
-    background: var(--white);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    padding: 1rem 0;
-}
-
-/* Mobile-specific sticky filters */
-@media (max-width: 768px) {
-    .filter-container {
-        top: 70px; /* Adjust for mobile navbar height */
-        padding: 0.8rem 0;
-        gap: 0.5rem;
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 10px;
-        margin-bottom: 1.5rem;
-        scrollbar-width: none; /* Hide scrollbar for Firefox */
-        -ms-overflow-style: none; /* Hide scrollbar for IE/Edge */
-    }
-    
-    .filter-container::-webkit-scrollbar {
-        display: none; /* Hide scrollbar for Chrome/Safari */
-    }
-    
-    .filter-container.scrolled {
-        padding: 0.8rem 0;
-    }
-    
-    .filter-btn {
-        padding: 8px 16px;
-        font-size: 0.9rem;
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-}
-
-/* Adjust products section to account for sticky filters */
-.products {
-    background: var(--background-light);
-    position: relative;
-}
-
-/* Ensure smooth transition when filters become sticky */
-.container {
-    position: relative;
-}
-
-/* Add to your existing CSS in style.css */
-
-/* Smooth transitions for product filtering */
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
-    transition: opacity 0.3s ease;
-}
-
-.product-card {
-    background: var(--white);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: all 0.3s ease;
-}
-
-/* Smooth hiding/showing of product cards */
-.product-card.hidden {
-    display: none;
-    opacity: 0;
-    transform: scale(0.8);
-}
-
-/* Filter button loading state */
-.filter-btn:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-    transform: none !important;
-}
-
-/* Mobile-specific updates */
-@media (max-width: 768px) {
-    .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-        transition: opacity 0.2s ease;
-    }
-}
-
-/* Sticky Close Button for Product Modal */
-.modal-content {
-    background: var(--white);
-    border-radius: 15px;
-    width: 90%;
-    max-width: 900px;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    transform: scale(0.8);
-    transition: transform 0.3s ease;
-}
-
-.modal.show .modal-content {
-    transform: scale(1);
-}
-
-.close-modal {
-    position: sticky;
-    top: 15px;
-    right: 15px;
-    font-size: 2rem;
-    color: var(--text-light);
-    cursor: pointer;
-    z-index: 2001;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: var(--transition);
-    background: var(--white);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    margin-left: auto; /* Push to the right */
-    margin-bottom: -40px; /* Overlap with content */
-    float: right; /* Ensure it stays on the right */
-}
-
-.close-modal:hover {
-    background: var(--background-light);
-    color: var(--primary-color);
-    transform: scale(1.1);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-/* Ensure modal body accounts for sticky close button */
-.modal-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    position: relative;
-    padding-top: 10px; /* Add space for the close button */
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-    .modal-body {
-        grid-template-columns: 1fr;
-    }
-    
-    .modal-image {
-        border-radius: 15px 15px 0 0;
-        min-height: 500px;
-    }
-    
-    .close-modal {
-        top: 10px;
-        right: 10px;
-        width: 35px;
-        height: 35px;
-        font-size: 1.5rem;
-        margin-bottom: -35px;
-    }
-}
-
-/* Improved Modal Layout - Better Positioning */
-.modal-content {
-    background: var(--white);
-    border-radius: 15px;
-    width: 90%;
-    max-width: 900px;
-    max-height: 90vh;
-    overflow-y: auto;
-    position: relative;
-    transform: scale(0.8);
-    transition: transform 0.3s ease;
-    /* Remove top margin to position higher */
-    margin: 20px auto;
-}
-
-.modal.show .modal-content {
-    transform: scale(1);
-}
-
-.modal-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    position: relative;
-    /* Remove extra padding at top */
-    padding-top: 0;
-}
-
-/* Adjust modal image section to be more compact */
-.modal-image {
-    background: var(--background-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem; /* Reduced from 2rem */
-    border-radius: 15px 0 0 15px;
-    position: relative;
-    min-height: 350px; /* Reduced from 400px */
-    height: auto;
-}
-
-/* Adjust carousel container positioning */
-.carousel-container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.carousel {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.carousel-item {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem; /* Reduced from 1rem */
-}
-
-.carousel-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 8px;
-    max-height: 300px; /* Limit max height */
-}
-
-/* Adjust modal info section */
-.modal-info {
-    padding: 2rem; /* Reduced from 3rem */
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start; /* Start from top instead of center */
-    overflow-y: auto;
-    max-height: 70vh; /* Limit height and allow scrolling if needed */
-}
-
-.modal-info h2 {
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-    font-size: 1.8rem;
-    margin-top: 0; /* Remove default margin */
-}
-
-/* Mobile-specific improvements */
-@media (max-width: 768px) {
-    .modal-body {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-    
-    .modal-image {
-        border-radius: 15px 15px 0 0;
-        padding: 1rem; /* Further reduced on mobile */
-        min-height: 300px; /* Reduced from 500px */
-        max-height: 40vh; /* Limit height on mobile */
-    }
-    
-    .modal-info {
-        padding: 1.5rem; /* Reduced on mobile */
-        max-height: none; /* Remove max-height on mobile */
-    }
-    
-    .carousel-img {
-        max-height: 250px; /* Smaller on mobile */
-    }
-    
-    .carousel-item {
-        padding: 0.25rem; /* Even less padding on mobile */
-    }
-    
-    /* Adjust carousel buttons for mobile */
-    .carousel-btn {
-        width: 35px;
-        height: 35px;
-        font-size: 1rem;
-    }
-    
-    .carousel-prev {
-        left: 8px;
-    }
-    
-    .carousel-next {
-        right: 8px;
-    }
-    
-    /* Adjust close button position */
-    .close-modal {
-        top: 8px;
-        right: 8px;
-        width: 35px;
-        height: 35px;
-        font-size: 1.5rem;
-        margin-bottom: -35px;
-    }
-}
-
-/* Extra small devices */
-@media (max-width: 480px) {
-    .modal-content {
-        width: 98%;
-        margin: 10px auto;
-    }
-    
-    .modal-image {
-        min-height: 250px;
-        padding: 0.8rem;
-    }
-    
-    .modal-info {
-        padding: 1.2rem;
-    }
-    
-    .modal-info h2 {
-        font-size: 1.5rem;
-    }
-    
-    .carousel-img {
-        max-height: 200px;
-    }
-    
-    .close-modal {
-        top: 6px;
-        right: 6px;
-        width: 32px;
-        height: 32px;
-        font-size: 1.3rem;
-        margin-bottom: -32px;
-    }
-}
-
-/* Large screens - adjust for better proportions */
-@media (min-width: 1200px) {
-    .modal-content {
-        max-width: 1000px;
-    }
-    
-    .modal-image {
-        min-height: 400px;
-    }
-    
-    .carousel-img {
-        max-height: 350px;
-    }
-}
-
-.shipping-info {
-    background: var(--background-light);
-    padding: 80px 0;
-}
-
-.shipping-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin-top: 2rem;
-}
-
-.shipping-details ul {
-    list-style: none;
-    padding: 0;
-}
-
-.shipping-details li {
-    padding: 0.8rem 0;
-    font-size: 1.1rem;
-    border-bottom: 1px solid #eee;
-}
-
-.faq-item {
-    margin-bottom: 1.5rem;
-}
-
-.faq-item h4 {
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
-}
-
-@media (max-width: 768px) {
-    .shipping-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-}
-
-.shipping-banner {
-    background: var(--primary-color);
-    color: white;
-    text-align: center;
-    padding: 8px 0;
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-/* Service Modal Specific Styles */
-.service-modal .modal-image {
-    background: var(--background-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    border-radius: 15px 0 0 15px;
-}
-
-.service-modal .modal-image img {
-    width: 100%;
-    max-width: 200px;
-    height: auto;
-    border-radius: 10px;
-}
-
-/* Mobile responsive for service modal */
-@media (max-width: 768px) {
-    .service-modal .modal-image {
-        border-radius: 15px 15px 0 0;
-        padding: 1.5rem;
-    }
-    
-    .service-modal .modal-image img {
-        max-width: 150px;
-    }
-}
-
-/* Projects Section */
-.projects-section {
-    background: var(--white);
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
-}
-
-.project-card {
-    background: var(--white);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-    cursor: pointer;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-}
-
-.project-image {
-    width: 100%;
-    height: 250px;
-    overflow: hidden;
-}
-
-.project-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
-}
-
-.project-card:hover .project-img {
-    transform: scale(1.05);
-}
-
-.project-info {
-    padding: 1.5rem;
-}
-
-.project-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--text-dark);
-}
-
-.project-description {
-    color: var(--text-light);
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-}
-
-/* Project Modal */
-.project-modal .modal-content {
-    max-width: 1000px;
-}
-
-.project-modal .modal-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-}
-
-.project-modal .modal-image {
-    background: var(--background-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    border-radius: 15px 0 0 15px;
-    min-height: 400px;
-}
-
-.project-modal .modal-info {
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    overflow-y: auto;
-    max-height: 70vh;
-}
-
-.project-features {
-    margin-bottom: 2rem;
-}
-
-.project-features h4 {
-    color: var(--text-dark);
-    margin-bottom: 1rem;
-}
-
-.project-features ul {
-    list-style: none;
-    padding: 0;
-}
-
-.project-features li {
-    padding: 0.5rem 0;
-    color: var(--text-light);
-    position: relative;
-    padding-left: 1.5rem;
-}
-
-.project-features li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--primary-color);
-    font-weight: bold;
-}
-
-.project-button-container {
-    margin-top: auto;
-    padding-top: 0rem;
-}
-
-/* Mobile responsive for projects */
-@media (max-width: 768px) {
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-    }
-    
-    .project-card {
-        margin-bottom: 0;
-    }
-    
-    .project-info {
-        padding: 1rem;
-    }
-    
-    .project-title {
-        font-size: 1rem;
-        line-height: 1.3;
-    }
-    
-    .project-description {
-        font-size: 0.8rem;
-        line-height: 1.4;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    
-    .project-modal .modal-body {
-        grid-template-columns: 1fr;
-    }
-    
-    .project-modal .modal-image {
-        border-radius: 15px 15px 0 0;
-        min-height: 300px;
-    }
-    
-    .project-modal .modal-info {
-        padding: 1.5rem;
-        max-height: none;
-    }
-}
-
-@media (max-width: 480px) {
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.8rem;
-    }
-    
-    .project-image {
-        height: 180px;
-    }
-    
-    .project-info {
-        padding: 0.8rem;
-    }
-    
-    .project-title {
-        font-size: 0.9rem;
-    }
-}
-
-/* Download Button Container */
-.download-button-container {
-    margin: 1.5rem 0;
-    text-align: left;
-}
-
-.download-note {
-    font-size: 0.9rem;
-    color: var(--text-light);
-    margin-top: 0.5rem;
-    font-style: italic;
-}
-
-/* Download Button - Matching existing .btn-primary exactly */
-.btn-download {
-    display: inline-block;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: 600;
-    text-align: center;
-    cursor: pointer;
-    transition: var(--transition);
-    font-size: 1rem;
-    background: var(--accent-color);
-    color: var(--text-dark);
-    margin-top: 5px;
-}
-
-.btn-download:hover {
-    background: #e6954c;
-    transform: translateY(-2px);
-}
-
-/* Sticky WhatsApp Button */
-.whatsapp-sticky {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: #25D366; /* WhatsApp green */
-    color: var(--white);
-    padding: 12px 20px;
-    border-radius: 50px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    z-index: 1000;
-    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-    transition: var(--transition);
-    text-decoration: none;
-    font-weight: 500;
-    border: none;
-}
-
-.whatsapp-sticky:hover {
-    background: #128C7E; /* Darker WhatsApp green */
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-}
-
-.whatsapp-icon {
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.whatsapp-text {
-    font-size: 0.9rem;
-    white-space: nowrap;
-    font-weight: 600;
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-    .whatsapp-sticky {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 16px;
-    }
-    
-    .whatsapp-text {
-        font-size: 0.8rem;
-    }
-}
-
-/* Extra small devices */
-@media (max-width: 480px) {
-    .whatsapp-sticky {
-        bottom: 10px;
-        right: 10px;
-        padding: 8px 14px;
-    }
-    
-    .whatsapp-text {
-        display: none; /* Hide text on very small screens */
-    }
-    
-    .whatsapp-icon {
-        width: 28px;
-        height: 28px;
-    }
-}
-
-/* Load More Button Container */
-.load-more-container {
-    text-align: center;
-    margin-top: 3rem;
-    width: 100%;
-}
-
-.load-more-btn {
-    display: inline-block;    /* Ensures it respects text-align */
-    min-width: 200px;
-    margin: 0 auto;           /* Fallback for any block behavior */
-}
-
-/* === Bangarang Blueprint Background === */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: url('Background.webp') center center / cover no-repeat;
-  filter: brightness(1.6) contrast(1) blur(0px);
-  z-index: -2;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(255,255,255,0.65);
-  z-index: -1;
-}
-
-/* Mobile adjustments */
-@media (max-width: 768px) {
-  body::before {
-    background-size: 140% auto;
-    background-position: top center;
-    background-repeat: repeat-y;
-  }
-
-  body::after {
-    background: rgba(255,255,255,0.65);
-  }
-}	
-
-/* =========================================
-   MOBILE HERO SPACING FIX
-   Pushes hero content down so it clears
-   the fixed navbar and is fully visible.
-   ========================================= */
-@media (max-width: 768px) {
-    .hero {
-        padding-top: 120px;      /* enough space below the 70px navbar */
-        padding-bottom: 60px;
-        min-height: auto;        /* don't force full viewport height */
-        display: block;          /* stop vertical centering */
-    }
-
-    .hero-content {
-        padding-top: 0;          /* remove any extra inner padding */
-    }
-
-    .hero-logo {
-        max-width: 70px;         /* slightly bigger so it's clearly visible */
-        margin-bottom: 1rem;
-    }
-}
-
-/* Extra small devices – extra breathing room */
-@media (max-width: 480px) {
-    .hero {
-        padding-top: 130px;      /* a touch more on very small phones */
-        padding-bottom: 50px;
-    }
-
-    .hero-logo {
-        max-width: 60px;
-    }
-}
-
-/* =========================================
-   SERVICE MODAL — PACKAGES SECTION
-   ========================================= */
-
+/* ============================================================
+   14. SERVICE MODAL SPECIFICS
+   ============================================================ */
 #serviceModalPackages {
     margin: 1.5rem 0;
     padding-top: 1rem;
     border-top: 1px solid #eee;
 }
-
 #serviceModalPackages h4 {
     color: var(--primary-color);
     margin-bottom: 1rem;
@@ -2081,12 +985,20 @@ body::after {
     transition: var(--transition);
     display: flex;
     flex-direction: column;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
 }
-
-.package-card:hover {
+.package-card:hover:not(.selected) {
     border-color: var(--primary-color);
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(44, 90, 160, 0.15);
+}
+.package-card.selected {
+    border-color: var(--primary-color);
+    background: rgba(44, 90, 160, 0.06);
+    box-shadow: 0 8px 20px rgba(44, 90, 160, 0.2);
+    transform: translateY(-3px);
 }
 
 .package-name {
@@ -2119,7 +1031,6 @@ body::after {
     margin: 0 0 0.85rem 0;
     flex-grow: 1;
 }
-
 .package-features li {
     position: relative;
     padding: 0.3rem 0 0.3rem 1.4rem;
@@ -2127,7 +1038,6 @@ body::after {
     color: var(--text-dark);
     line-height: 1.4;
 }
-
 .package-features li::before {
     content: '✓';
     position: absolute;
@@ -2147,151 +1057,6 @@ body::after {
     line-height: 1.4;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-    .packages-grid {
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
-    }
-
-    .package-card {
-        padding: 1rem;
-    }
-
-    .package-name {
-        font-size: 1rem;
-    }
-
-    .package-price {
-        font-size: 1.35rem;
-    }
-
-    .package-features li {
-        font-size: 0.85rem;
-    }
-}
-
-/* =========================================
-   SERVICE CARD — READ MORE BUTTON
-   ========================================= */
-
-.service-card {
-    display: flex;
-    flex-direction: column;
-}
-
-.service-card .service-features {
-    flex-grow: 1;               /* pushes the button to the bottom */
-    margin-bottom: 1.25rem;
-}
-
-.service-read-more {
-    align-self: center;         /* centers the button horizontally */
-    padding: 10px 28px;
-    font-size: 0.95rem;
-    margin-top: auto;           /* ensures it stays at bottom */
-    transition: var(--transition);
-    pointer-events: auto;       /* keep it clickable */
-}
-
-/* Subtle hint that the whole card is interactive */
-.service-card {
-    cursor: pointer;
-}
-
-/* Hover polish on the button */
-.service-card:hover .service-read-more {
-    background: var(--primary-color);
-    color: var(--white);
-    border-color: var(--primary-color);
-}
-
-/* Mobile tweaks */
-@media (max-width: 768px) {
-    .service-read-more {
-        padding: 8px 20px;
-        font-size: 0.85rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .service-read-more {
-        padding: 6px 16px;
-        font-size: 0.8rem;
-        width: 100%;            /* full-width button on very small screens */
-    }
-}
-
-/* =========================================
-   SERVICE MODAL — ACTION BUTTONS
-   ========================================= */
-
-.service-modal-actions {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.service-modal-actions .btn {
-    flex: 1 1 auto;
-    min-width: 140px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* WhatsApp branded button */
-.btn-whatsapp {
-    background: #25D366;
-    color: var(--white);
-    border: none;
-    padding: 12px 30px;
-    border-radius: 5px;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: var(--transition);
-    text-decoration: none;
-}
-
-.btn-whatsapp:hover {
-    background: #128C7E;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
-}
-
-/* Mobile — stack the buttons vertically */
-@media (max-width: 480px) {
-    .service-modal-actions {
-        flex-direction: column;
-    }
-
-    .service-modal-actions .btn {
-        width: 100%;
-    }
-}
-
-/* =========================================
-   PACKAGE CARDS — SELECTABLE STATE
-   ========================================= */
-
-.package-card {
-    position: relative;          /* for the badge positioning */
-    cursor: pointer;              /* signals clickability */
-    user-select: none;
-}
-
-/* Selected state */
-.package-card.selected {
-    border-color: var(--primary-color);
-    background: rgba(44, 90, 160, 0.06);
-    box-shadow: 0 8px 20px rgba(44, 90, 160, 0.2);
-    transform: translateY(-3px);
-}
-
-/* Selection badge — hidden by default */
 .package-badge {
     position: absolute;
     top: -10px;
@@ -2309,27 +1074,1272 @@ body::after {
     pointer-events: none;
     white-space: nowrap;
 }
-
-/* Show badge when selected */
 .package-card.selected .package-badge {
     opacity: 1;
     transform: scale(1);
 }
 
-/* Slight lift on hover (already existing but keep consistent) */
-.package-card:hover:not(.selected) {
-    border-color: var(--primary-color);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(44, 90, 160, 0.15);
+.service-modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+.service-modal-actions .btn {
+    flex: 1 1 auto;
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Mobile: hide the pop-out badge a bit further inside so it doesn't clip */
-@media (max-width: 768px) {
-    .package-badge {
-        top: 8px;
-        right: 8px;
+
+/* ============================================================
+   15. PROJECT MODAL SPECIFICS
+   ============================================================ */
+.project-modal .modal-content {
+    max-width: 1000px;
+}
+
+.project-features {
+    margin-bottom: 2rem;
+}
+.project-features h4 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+.project-features ul {
+    list-style: none;
+    padding: 0;
+}
+.project-features li {
+    padding: 0.5rem 0;
+    color: var(--text-light);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.project-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.project-button-container {
+    margin-top: auto;
+    padding-top: 0;
+}
+
+
+/* ============================================================
+   16. SHOP PAGE
+   ============================================================ */
+.shop-header {
+    padding: 130px 0 45px;
+    text-align: center;
+    background: var(--background-light);
+}
+.shop-header .section-title {
+    margin-bottom: 0.5rem;
+}
+.shop-header .section-subtitle {
+    margin-bottom: 0;
+}
+
+.shop-products {
+    padding-top: 30px;
+}
+
+.shop-products .products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+
+/* ============================================================
+   17. PRODUCT PAGE
+   ============================================================ */
+.product-page {
+    padding: 110px 0 60px;
+    min-height: 60vh;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+.breadcrumb a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+.breadcrumb-sep {
+    color: var(--text-light);
+    opacity: 0.5;
+}
+
+/* Hero: two column */
+.product-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 2.5rem;
+}
+
+.product-hero-image {
+    background: var(--background-light);
+    border-radius: 10px;
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+.product-hero-image img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.product-hero-info h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+}
+
+.product-hero-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.25rem;
+}
+
+.product-hero-desc {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+}
+
+.product-hero-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+.product-hero-actions .btn {
+    flex: 1 1 auto;
+    min-width: 160px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.product-meta {
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+.product-meta p {
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.4rem;
+}
+.product-meta strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Description section */
+.product-description-section {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 2.5rem;
+}
+.product-description-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+.product-description-section p {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+.product-description-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+.product-description-section ul li {
+    position: relative;
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+.product-description-section ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Related products */
+.related-products {
+    margin-bottom: 1rem;
+}
+.related-products h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Product hero carousel — scoped strictly to .product-hero-image */
+.product-hero-image > .carousel-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.product-hero-image > .carousel-container > .carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.product-hero-image .carousel-item {
+    position: absolute;
+    inset: 0;
+    padding: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.product-hero-image .carousel-item.active {
+    opacity: 1;
+}
+.product-hero-image .carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Hide arrows + dots when 1 image — hero only */
+.product-hero-image .carousel-container[data-count="1"] .carousel-btn,
+.product-hero-image .carousel-container[data-count="1"] .carousel-dots {
+    display: none;
+}
+
+
+/* ============================================================
+   18. SHIPPING SECTION
+   ============================================================ */
+.shipping-info {
+    background: var(--background-light);
+    padding: 80px 0;
+}
+
+.shipping-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.shipping-details ul {
+    list-style: none;
+    padding: 0;
+}
+.shipping-details li {
+    padding: 0.8rem 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.faq-item {
+    margin-bottom: 1.5rem;
+}
+.faq-item h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+
+/* ============================================================
+   19. STICKY WHATSAPP BUTTON
+   ============================================================ */
+.whatsapp-sticky {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    transition: var(--transition);
+    text-decoration: none;
+    font-weight: 500;
+    border: none;
+}
+.whatsapp-sticky:hover {
+    background: #128C7E;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.whatsapp-text {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   20. BLUEPRINT BACKGROUND
+   ============================================================ */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('Background.webp') center center / cover no-repeat;
+    filter: brightness(1.6) contrast(1) blur(0px);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.65);
+    z-index: -1;
+}
+
+
+/* ============================================================
+   21. ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 
+/* ============================================================
+   22. RESPONSIVE — TABLET (max 1024px)
+   ============================================================ */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
 
+
+/* ============================================================
+   23. RESPONSIVE — MOBILE (max 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* Mobile nav */
+    .hamburger { display: flex; }
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+        padding: 2rem 0;
+    }
+    .nav-menu.active { left: 0; }
+
+    /* Hero mobile spacing */
+    .hero {
+        padding-top: 120px;
+        padding-bottom: 60px;
+        min-height: auto;
+        display: block;
+    }
+    .hero-content { padding-top: 0; }
+    .hero-title { font-size: 2.5rem; }
+    .hero-subtitle { font-size: 1.2rem; }
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-logo {
+        max-width: 70px;
+        margin-bottom: 1rem;
+    }
+
+    /* Section titles */
+    .section-title { font-size: 2rem; }
+
+    /* Products */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        transition: opacity 0.2s ease;
+    }
+    .product-card { margin-bottom: 0; }
+    .product-info { padding: 1rem; }
+    .product-title {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+    .product-description {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .product-price { font-size: 1.1rem; }
+    .btn-outline {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    .shop-products .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    /* Filters — mobile sticky bar */
+    .filter-container {
+        top: 70px;
+        padding: 0.8rem 0;
+        gap: 0.5rem;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        margin-bottom: 1.5rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .filter-container::-webkit-scrollbar { display: none; }
+    .filter-container.scrolled { padding: 0.8rem 0; }
+    .filter-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* Services — 2 cols on mobile */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    .service-card {
+        padding: 1.5rem;
+        margin-bottom: 0;
+    }
+    .service-title {
+        font-size: 1.1rem;
+        line-height: 1.3;
+        margin-bottom: 0.8rem;
+    }
+    .service-description {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        margin-bottom: 1rem;
+    }
+    .service-features { font-size: 0.8rem; }
+    .service-features li {
+        padding: 0.3rem 0;
+        padding-left: 1.2rem;
+        line-height: 1.3;
+    }
+    .service-icon img {
+        max-width: 50px;
+        height: auto;
+    }
+    .service-read-more {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+
+    /* Projects — 2 cols on mobile */
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    .project-card { margin-bottom: 0; }
+    .project-info { padding: 1rem; }
+    .project-title {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+    .project-description {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* About, Contact, Shipping — single column */
+    .about-content,
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .about-text { padding-right: 0; }
+    .shipping-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    /* Footer — single column */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    /* Modal — single column */
+    .modal-body {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .modal-image {
+        border-radius: 15px 15px 0 0;
+        padding: 1rem;
+        min-height: 300px;
+        max-height: 40vh;
+    }
+    .modal-info {
+        padding: 1.5rem;
+        max-height: none;
+    }
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+    .close-modal {
+        top: 8px;
+        right: 8px;
+        width: 35px;
+        height: 35px;
+        font-size: 1.5rem;
+        margin-bottom: -35px;
+    }
+
+    /* Carousel mobile */
+    .carousel-img { max-height: 250px; }
+    .carousel-item { padding: 0.25rem; }
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    .carousel-prev { left: 8px; }
+    .carousel-next { right: 8px; }
+
+    /* Project modal mobile */
+    .project-modal .modal-body {
+        grid-template-columns: 1fr;
+    }
+    .project-modal .modal-image {
+        border-radius: 15px 15px 0 0;
+        min-height: 300px;
+    }
+    .project-modal .modal-info {
+        padding: 1.5rem;
+        max-height: none;
+    }
+
+    /* Service modal mobile */
+    .service-modal-actions {
+        flex-direction: column;
+    }
+    .service-modal-actions .btn {
+        width: 100%;
+    }
+
+    /* Package cards — mobile */
+    .packages-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+    .package-card { padding: 1rem; }
+    .package-name { font-size: 1rem; }
+    .package-price { font-size: 1.35rem; }
+    .package-features li { font-size: 0.85rem; }
+    .package-badge {
+        top: 8px;
+        right: 8px;
+    }
+
+    /* Shop header — mobile */
+    .shop-header { padding: 110px 0 30px; }
+
+    /* Product page — mobile */
+    .product-page { padding: 100px 0 40px; }
+    .product-hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    .product-hero-image {
+        min-height: 260px;
+        padding: 1rem;
+    }
+    .product-hero-info h1 { font-size: 1.5rem; }
+    .product-hero-price { font-size: 1.4rem; }
+    .product-hero-actions {
+        flex-direction: column;
+    }
+    .product-hero-actions .btn {
+        width: 100%;
+    }
+    .product-description-section { padding: 1.5rem; }
+    .product-description-section h2 { font-size: 1.25rem; }
+
+    /* Product hero carousel — mobile */
+    .product-hero-image > .carousel-container {
+        height: 320px;
+    }
+
+    /* WhatsApp sticky — mobile */
+    .whatsapp-sticky {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 16px;
+    }
+    .whatsapp-text { font-size: 0.8rem; }
+
+    /* Background — mobile */
+    body::before {
+        background-size: 140% auto;
+        background-position: top center;
+        background-repeat: repeat-y;
+    }
+    body::after {
+        background: rgba(255, 255, 255, 0.65);
+    }
+}
+
+
+/* ============================================================
+   24. RESPONSIVE — SMALL MOBILE (max 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+
+    .container { padding: 0 15px; }
+
+    /* Hero */
+    .hero {
+        padding-top: 130px;
+        padding-bottom: 50px;
+    }
+    .hero-title { font-size: 2rem; }
+    .hero-logo { max-width: 60px; }
+
+    /* Cards padding */
+    .service-card,
+    .contact-form {
+        padding: 1.5rem;
+    }
+
+    /* Products */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    .product-image { height: 180px; }
+    .product-info { padding: 0.8rem; }
+    .product-title { font-size: 0.9rem; }
+    .shop-products .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    /* Services */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    .service-card { padding: 1rem; }
+    .service-title { font-size: 1rem; }
+    .service-description {
+        font-size: 0.8rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .service-features { display: none; }
+    .service-icon img { max-width: 40px; }
+    .service-read-more {
+        padding: 6px 16px;
+        font-size: 0.8rem;
+        width: 100%;
+    }
+
+    /* Projects */
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    .project-image { height: 180px; }
+    .project-info { padding: 0.8rem; }
+    .project-title { font-size: 0.9rem; }
+
+    /* Modal small */
+    .modal-content {
+        width: 98%;
+        margin: 10px auto;
+    }
+    .modal-image {
+        min-height: 250px;
+        padding: 0.8rem;
+    }
+    .modal-info { padding: 1.2rem; }
+    .modal-info h2 { font-size: 1.5rem; }
+    .carousel-img { max-height: 200px; }
+    .close-modal {
+        top: 6px;
+        right: 6px;
+        width: 32px;
+        height: 32px;
+        font-size: 1.3rem;
+        margin-bottom: -32px;
+    }
+
+    /* Shop header */
+    .shop-header { padding: 120px 0 25px; }
+
+    /* Product hero carousel */
+    .product-hero-image > .carousel-container {
+        height: 260px;
+    }
+
+    /* WhatsApp — icon only on small screens */
+    .whatsapp-sticky {
+        bottom: 10px;
+        right: 10px;
+        padding: 8px 14px;
+    }
+    .whatsapp-text { display: none; }
+    .whatsapp-icon {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+
+/* ============================================================
+   25. RESPONSIVE — LARGE SCREENS (min 1200px)
+   ============================================================ */
+@media (min-width: 1200px) {
+    .modal-content { max-width: 1000px; }
+    .modal-image { min-height: 400px; }
+    .carousel-img { max-height: 350px; }
+}
+
+/* =========================================
+   COMPACT SERVICE CARDS (index.html only)
+   ========================================= */
+
+.services-compact .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 480px) {
+    .services-compact .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.services-compact .service-card {
+    padding: 1.75rem 1.5rem;
+    min-height: 240px;
+}
+
+.services-compact .service-icon img {
+    max-width: 60px;
+    height: auto;
+}
+
+.services-compact .service-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+}
+
+.services-compact .service-description {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+}
+
+.services-compact .view-all-services {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .services-compact .service-card {
+        padding: 1.5rem 1.25rem;
+        min-height: auto;
+    }
+}
+
+/* =========================================
+   BLOG PAGE
+   ========================================= */
+
+.blog-hero {
+    padding: 130px 0 45px;
+    text-align: center;
+    background: var(--background-light);
+}
+
+.blog-hero .section-title {
+    margin-bottom: 0.5rem;
+}
+
+.blog-hero .section-subtitle {
+    margin-bottom: 0;
+}
+
+.blog-section {
+    padding-top: 30px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.blog-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.blog-card-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.blog-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.blog-card:hover .blog-card-image img {
+    transform: scale(1.05);
+}
+
+.blog-card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.blog-card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+}
+
+.blog-card-category {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.blog-card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+
+.blog-card-title a {
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.blog-card-title a:hover {
+    color: var(--primary-color);
+}
+
+.blog-card-excerpt {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+}
+
+.blog-card-readmore {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    align-self: flex-start;
+}
+
+.blog-card-readmore:hover {
+    gap: 0.5rem;
+}
+
+.blog-empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.blog-empty p {
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .blog-hero {
+        padding: 110px 0 30px;
+    }
+
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .blog-card-image {
+        height: 160px;
+    }
+
+    .blog-card-content {
+        padding: 1rem;
+    }
+
+    .blog-card-title {
+        font-size: 1rem;
+    }
+
+    .blog-card-excerpt {
+        font-size: 0.85rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .blog-card-readmore {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .blog-hero {
+        padding: 120px 0 25px;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* =========================================
+   BLOG POST PAGE
+   ========================================= */
+
+.blog-post-page {
+    padding: 110px 0 60px;
+}
+
+.blog-post-header {
+    max-width: 800px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.blog-post-meta {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.blog-post-meta .dot {
+    opacity: 0.4;
+}
+
+.blog-post-category {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.blog-post-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.blog-post-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-style: italic;
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+}
+
+.blog-post-featured-image {
+    max-width: 400px;
+    margin: 0 auto 3rem;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.blog-post-featured-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 550px;
+    object-fit: cover;
+}
+
+.blog-post-content {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+}
+
+.blog-post-content p {
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+}
+
+.blog-post-content h2 {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+    margin: 2.5rem 0 1rem;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.blog-post-content h3 {
+    font-size: 1.35rem;
+    color: var(--primary-color);
+    margin: 2rem 0 0.75rem;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.blog-post-content ul,
+.blog-post-content ol {
+    margin: 0 0 1.5rem 0;
+    padding-left: 1.5rem;
+    color: var(--text-light);
+}
+
+.blog-post-content li {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+}
+
+.blog-post-content blockquote {
+    border-left: 4px solid var(--primary-color);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--background-light);
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.blog-post-content blockquote p {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.blog-post-content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.blog-post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 2rem 0;
+    box-shadow: var(--shadow);
+    display: block;
+}
+
+.blog-post-content a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    transition: var(--transition);
+}
+
+.blog-post-content a:hover {
+    color: var(--secondary-color);
+}
+
+.blog-post-content strong {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.blog-post-footer {
+    max-width: 760px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.blog-post-footer .back-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.blog-post-footer .back-link:hover {
+    gap: 0.5rem;
+}
+
+.blog-post-footer .post-tags {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .blog-post-page {
+        padding: 100px 0 40px;
+    }
+
+    .blog-post-title {
+        font-size: 1.75rem;
+    }
+
+    .blog-post-subtitle {
+        font-size: 1rem;
+    }
+
+    .blog-post-meta {
+        font-size: 0.85rem;
+    }
+
+    .blog-post-content {
+        font-size: 1rem;
+    }
+
+    .blog-post-content h2 {
+        font-size: 1.4rem;
+        margin-top: 2rem;
+    }
+
+    .blog-post-content h3 {
+        font-size: 1.15rem;
+    }
+
+    .blog-post-content blockquote {
+        font-size: 1.05rem;
+        padding: 0.85rem 1.25rem;
+    }
+
+    .blog-post-featured-image {
+        margin-bottom: 2rem;
+        border-radius: 10px;
+    }
+
+    .blog-post-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
