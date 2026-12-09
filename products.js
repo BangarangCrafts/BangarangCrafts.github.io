@@ -63,4 +63,5 @@ const PRODUCTS = [
     { id: 'product44', category: 'Digi', price: 'R 0.00', image: 'Skull-Button.webp', title: 'Skull Button (STL Files)', desc: 'Stylized skull button for DIY fashion.', page: 'skull-button-stl.html' },
     { id: 'product46', category: 'Digi', price: 'R 0.00', image: 'card-size-money-clip-3d-printable-stl-minimalist-wallet-bangarangcrafts-004.webp', title: 'Card Size Money Clip (STL Files)', desc: 'Ultra-slim minimalist wallet print.', page: 'card-size-money-clip-stl.html' },
     { id: 'product47', category: 'Digi', price: 'R 0.00', image: 'Warrior2.webp', title: 'Medieval Knight Warrior (STL Files)', desc: 'Detailed knight miniature, ready to print.', page: 'medieval-knight-warrior-stl.html' },
+	    { id: 'product52', category: 'Digi', price: 'R 0.00', image: 'Angel01.webp', title: 'Stained Glass Style Hanging Christmas Angel (STL Files)', desc: 'A double-sided, 3D printable Christmas angel designed to look like stained glass.', page: 'hanging-christmas-angel-stl.html' },
 ];
