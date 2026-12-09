@@ -2175,7 +2175,8 @@ body::after {
     box-shadow: var(--shadow);
 }
 
-.blog-post-featured-image img {
+.blog-post-featured-image img,
+.blog-post-featured-image video {
     width: 100%;
     height: auto;
     display: block;
