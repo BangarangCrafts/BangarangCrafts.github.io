@@ -1,4 +1,21 @@
 /* ============================================================
+   GOOGLE ANALYTICS AUTO-LOADER
+   Injects GA on pages that don't already have it in <head>.
+   Skips root pages that already load GA via <head>.
+   ============================================================ */
+if (typeof gtag === 'undefined') {
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-8G2WBWYCPF';
+    document.head.appendChild(gaScript);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-8G2WBWYCPF');
+}
+
+/* ============================================================
    BANGARANG CRAFTS — MAIN SCRIPT
    Consolidated, cleaned-up version.
    Product modals have been removed (all products now link to
